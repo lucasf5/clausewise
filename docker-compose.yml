@@ -1,0 +1,56 @@
+name: clausewise
+
+x-backend: &backend
+  build: ./backend
+  environment: &backend-env
+    CLAUSEWISE_DATABASE_URL: postgresql+asyncpg://clausewise:${DB_PASSWORD:-clausewise}@postgres:5432/clausewise
+    CLAUSEWISE_JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-me-please}
+    CLAUSEWISE_CORS_ORIGINS: '["http://localhost:8081"]'
+    CLAUSEWISE_ANSWERER: ${ANSWERER:-extractive}
+    CLAUSEWISE_OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: clausewise
+      POSTGRES_USER: clausewise
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-clausewise}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clausewise -d clausewise"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: "true"
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      retries: 30
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "clausewise.worker"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    ports:
+      - "8081:8080"
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
