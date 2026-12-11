@@ -20,7 +20,12 @@ async def seed() -> None:
             return
 
         organization = Organization(name="Demo Legal Team")
-        user = User(organization=organization, name="Demo Reviewer", email=DEMO_EMAIL, password_hash=hash_password(DEMO_PASSWORD))
+        user = User(
+            organization=organization,
+            name="Demo Reviewer",
+            email=DEMO_EMAIL,
+            password_hash=hash_password(DEMO_PASSWORD),
+        )
         session.add(user)
         await session.flush()
 
@@ -37,7 +42,9 @@ async def seed() -> None:
             )
             session.add(contract)
             await session.flush()
-            session.add_all([ContractFile(contract_id=contract.id, content=content), AnalysisJob(contract_id=contract.id)])
+            session.add_all(
+                [ContractFile(contract_id=contract.id, content=content), AnalysisJob(contract_id=contract.id)]
+            )
 
         await session.commit()
 
