@@ -1,0 +1,38 @@
+CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE TECNOLOGIA
+
+Pelo presente instrumento, de um lado NORTE VAREJO S.A., inscrita no CNPJ sob o nº 00.000.000/0001-00, doravante denominada CONTRATANTE, e de outro lado ATLAS SISTEMAS LTDA., doravante denominada CONTRATADA, têm entre si justo e contratado o seguinte.
+
+CLÁUSULA PRIMEIRA - DO OBJETO
+1.1. O objeto deste contrato é a prestação, pela CONTRATADA, de serviços de desenvolvimento, sustentação e hospedagem da plataforma de comércio eletrônico da CONTRATANTE, conforme escopo descrito no Anexo I.
+1.2. Os serviços incluem o tratamento de dados pessoais dos clientes da CONTRATANTE, tais como nome, CPF, endereço e histórico de compras.
+
+CLÁUSULA SEGUNDA - DO PREÇO E DO PAGAMENTO
+2.1. Pelos serviços, a CONTRATANTE pagará à CONTRATADA o valor mensal de R$ 85.000,00 (oitenta e cinco mil reais).
+2.2. O pagamento será realizado em até 90 (noventa) dias após a emissão da nota fiscal, mediante depósito bancário.
+2.3. O atraso no pagamento sujeitará a CONTRATANTE a juros de mora de 1% ao mês.
+
+CLÁUSULA TERCEIRA - DA VIGÊNCIA
+3.1. O presente contrato terá vigência de 24 (vinte e quatro) meses a contar da data de sua assinatura.
+3.2. Findo o prazo, o contrato será renovado automaticamente por iguais períodos, salvo manifestação contrária de qualquer das partes com antecedência mínima de 120 (cento e vinte) dias.
+
+CLÁUSULA QUARTA - DA RESCISÃO
+4.1. A CONTRATANTE poderá rescindir o presente contrato a qualquer tempo, sem justa causa, mediante comunicação com antecedência de 10 (dez) dias.
+4.2. Qualquer das partes poderá rescindir o contrato por descumprimento de suas obrigações, mediante notificação.
+
+CLÁUSULA QUINTA - DA RESPONSABILIDADE
+5.1. A CONTRATADA será integralmente responsável, de forma ilimitada, por quaisquer danos diretos ou indiretos causados à CONTRATANTE ou a terceiros em decorrência da execução dos serviços.
+
+CLÁUSULA SEXTA - DA PROPRIEDADE INTELECTUAL
+6.1. A CONTRATADA cede e transfere à CONTRATANTE, em caráter definitivo, a totalidade dos direitos patrimoniais sobre os códigos, documentos e materiais produzidos no âmbito deste contrato.
+
+CLÁUSULA SÉTIMA - DA NÃO CONCORRÊNCIA
+7.1. Durante a vigência deste contrato e pelo prazo de 36 (trinta e seis) meses após o seu término, a CONTRATADA não poderá prestar serviços a concorrentes da CONTRATANTE no território nacional.
+
+CLÁUSULA OITAVA - DA MULTA
+8.1. O descumprimento de qualquer obrigação sujeitará a parte infratora ao pagamento de multa de 30% (trinta por cento) do valor total do contrato.
+
+CLÁUSULA NONA - DA CONFIDENCIALIDADE
+9.1. As partes manterão sigilo sobre todas as informações confidenciais a que tiverem acesso em razão deste contrato, durante sua vigência e por 5 (cinco) anos após o seu término.
+
+CLÁUSULA DÉCIMA - DO FORO
+10.1. Fica eleito o foro da Comarca de São Paulo/SP para dirimir quaisquer controvérsias oriundas deste contrato.
