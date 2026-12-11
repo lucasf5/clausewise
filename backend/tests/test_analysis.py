@@ -173,3 +173,10 @@ def test_short_jwt_secrets_are_refused(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValueError, match="at least 32 characters"):
         Settings()
+
+
+@pytest.mark.parametrize(
+    "url", ["postgres://u:p@db:5432/app", "postgresql://u:p@db:5432/app", "postgresql+asyncpg://u:p@db:5432/app"]
+)
+def test_database_urls_use_the_asyncpg_driver(url: str) -> None:
+    assert Settings(database_url=url).database_url == "postgresql+asyncpg://u:p@db:5432/app"

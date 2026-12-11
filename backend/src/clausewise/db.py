@@ -22,7 +22,9 @@ class Base(DeclarativeBase):
 
 @lru_cache
 def get_engine() -> AsyncEngine:
-    return create_async_engine(get_settings().database_url, pool_pre_ping=True)
+    settings = get_settings()
+    connect_args = {"server_settings": {"search_path": settings.database_schema}} if settings.database_schema else {}
+    return create_async_engine(settings.database_url, pool_pre_ping=True, connect_args=connect_args)
 
 
 @lru_cache

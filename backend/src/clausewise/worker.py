@@ -97,25 +97,31 @@ async def drain(sessionmaker: async_sessionmaker[AsyncSession], embedder: Embedd
         processed += 1
 
 
-async def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-    stop = asyncio.Event()
-    loop = asyncio.get_running_loop()
-    for signum in (signal.SIGINT, signal.SIGTERM):
-        loop.add_signal_handler(signum, stop.set)
-
+async def run_forever(stop: asyncio.Event) -> None:
     sessionmaker = get_sessionmaker()
     embedder = HashingEmbedder()
     poll = get_settings().worker_poll_seconds
     logger.info("worker started")
 
     while not stop.is_set():
-        await drain(sessionmaker, embedder)
+        try:
+            await drain(sessionmaker, embedder)
+        except Exception:
+            logger.exception("worker loop failed, retrying")
         try:
             await asyncio.wait_for(stop.wait(), timeout=poll)
         except TimeoutError:
             continue
     logger.info("worker stopped")
+
+
+async def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        loop.add_signal_handler(signum, stop.set)
+    await run_forever(stop)
 
 
 if __name__ == "__main__":
