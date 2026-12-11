@@ -120,7 +120,7 @@ npm run dev
 cd backend
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src          # strict mode
-uv run pytest            # 34 tests against a real pgvector database
+uv run pytest            # 35 tests against a real pgvector database
 
 cd frontend
 npm run lint && npm run typecheck && npm test

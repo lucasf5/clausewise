@@ -10,6 +10,7 @@ from clausewise.analysis.playbook import ClauseView, review, risk_score
 from clausewise.analysis.segmentation import segment
 from clausewise.analysis.taxonomy import classify
 from clausewise.analysis.text import detect_language, fold, sentences
+from clausewise.config import Settings
 from clausewise.models import Severity
 from tests.conftest import SAMPLES
 
@@ -165,3 +166,10 @@ def test_unsupported_uploads_are_rejected(filename: str, content: bytes) -> None
 def test_documents_without_text_are_rejected() -> None:
     with pytest.raises(UnsupportedDocumentError, match="too little text"):
         extract_text(TEXT, b"short")
+
+
+def test_short_jwt_secrets_are_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CLAUSEWISE_JWT_SECRET", "too-short")
+
+    with pytest.raises(ValueError, match="at least 32 characters"):
+        Settings()
