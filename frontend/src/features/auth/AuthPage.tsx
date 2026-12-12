@@ -44,7 +44,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               <input
                 id={`${id}-${field.name}`}
                 required
-                className="w-full rounded border border-rule bg-white px-3 py-2 focus:border-ink focus:outline-none"
+                className="w-full rounded border border-field bg-white px-3 py-2 focus:border-ink"
                 {...field}
               />
             </div>

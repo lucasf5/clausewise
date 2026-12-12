@@ -169,7 +169,7 @@ function AskPanel({ contract }: { contract: ContractDetail }) {
   }
 
   return (
-    <section aria-labelledby="ask" className="mt-8 rounded-lg bg-ink p-5 text-white">
+    <section aria-labelledby="ask" className="on-dark mt-8 rounded-lg bg-ink p-5 text-white">
       <h2 id="ask" className="font-semibold">
         Ask this contract
       </h2>
@@ -182,7 +182,7 @@ function AskPanel({ contract }: { contract: ContractDetail }) {
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           placeholder="How much notice do we need to give to terminate?"
-          className="min-w-0 flex-1 rounded bg-white px-3 py-2 text-ink placeholder:text-ink-soft focus:outline-none"
+          className="min-w-0 flex-1 rounded bg-white px-3 py-2 text-ink placeholder:text-ink-soft"
         />
         <button type="submit" disabled={ask.isPending} className="rounded bg-marker px-4 py-2 font-medium text-ink disabled:opacity-60">
           {ask.isPending ? 'Reading…' : 'Ask'}

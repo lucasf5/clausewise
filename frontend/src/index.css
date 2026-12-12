@@ -12,10 +12,11 @@
   --color-ink: #1b1f2a;
   --color-ink-soft: #545b6b;
   --color-rule: #d5d9e0;
+  --color-field: #7a8191;
   --color-marker: #ffe45c;
   --color-high: #b8332a;
-  --color-medium: #b86e00;
-  --color-low: #3d6fb6;
+  --color-medium: #9a5900;
+  --color-low: #345f9e;
 }
 
 @layer base {
@@ -29,6 +30,14 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-marker);
+  }
+
+  button:not(:disabled):active {
+    transform: translateY(1px);
   }
 
   mark {
